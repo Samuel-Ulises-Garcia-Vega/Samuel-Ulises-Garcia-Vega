@@ -89,7 +89,19 @@
         .header-contact { margin-bottom: 40px; }
         .header-contact .role { font-size: 1.3rem; font-weight: 700; color: var(--red); margin-bottom: 12px; }
         .contact-info-group { display: flex; gap: 25px; flex-wrap: wrap; }
-        .contact-item { font-size: 0.95rem; color: var(--text-light); display: flex; align-items: center; gap: 8px; font-weight: 500; }
+        .contact-item { 
+            font-size: 0.95rem; 
+            color: var(--text-light); 
+            display: flex; 
+            align-items: center; 
+            gap: 8px; 
+            font-weight: 500; 
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        .contact-item:hover {
+            color: var(--red);
+        }
         
         /* --- SUBTÍTULOS COLUMNA IZQUIERDA --- */
         .section-title { 
@@ -171,7 +183,7 @@
             border: 4px solid #ffffff;
         }
         
-        /* --- SOFTWARE --- */
+        /* --- SOFTWARE E IDIOMAS --- */
         .software-category { 
             font-size: 0.9rem; 
             font-weight: 700; 
@@ -267,6 +279,59 @@
             transform: translateY(-1px);
         }
 
+        /* --- QR SOLO PARA IMPRESIÓN --- */
+        .print-qr-container {
+            display: none;
+            margin-top: 35px;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding-top: 15px;
+            border-top: 1px dashed #d1d5db;
+        }
+
+        .print-qr-img {
+            width: 145px;
+            height: 145px;
+            display: block;
+            margin-bottom: 8px;
+            border: 1px solid #e5e7eb;
+            padding: 6px;
+            background: #ffffff;
+            border-radius: 8px;
+        }
+
+        .print-qr-label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--green);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- BOTÓN SUTIL DE IMPRESIÓN --- */
+        .print-btn {
+            margin-top: 18px;
+            align-self: center;
+            background: transparent;
+            border: none;
+            color: #888888;
+            font-size: 0.82rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 10px;
+            border-radius: 6px;
+            transition: color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .print-btn:hover {
+            color: var(--green);
+            background-color: rgba(116, 130, 81, 0.08);
+        }
+
         /* --- MÓVIL: CONSERVA EL MISMO ACOMODO DE ESCRITORIO --- */
         @media (max-width: 850px) {
             body {
@@ -274,6 +339,58 @@
             }
             .cv-container {
                 border-radius: 12px;
+            }
+        }
+
+        /* --- ESTILOS EXCLUSIVOS PARA IMPRESIÓN / PDF --- */
+        @media print {
+            @page {
+                size: letter;
+                margin: 0.4in;
+            }
+
+            body {
+                background: #ffffff !important;
+                padding: 0 !important;
+                overflow: visible !important;
+                display: block !important;
+            }
+
+            .cv-container {
+                max-width: 100% !important;
+                min-width: 0 !important;
+                width: 100% !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                border: none !important;
+            }
+
+            .left-column {
+                padding: 25px 30px 25px 10px !important;
+            }
+
+            .right-column {
+                padding: 25px 15px 25px 25px !important;
+                background-color: #fafafa !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .job-block {
+                padding: 10px 0 !important;
+                margin-bottom: 14px !important;
+                box-shadow: none !important;
+                border: none !important;
+                break-inside: avoid;
+            }
+
+            .portfolio-preview-container,
+            .print-btn {
+                display: none !important;
+            }
+
+            .print-qr-container {
+                display: flex !important;
             }
         }
     </style>
@@ -292,25 +409,33 @@
         <div class="header-contact">
             <div class="role">Arquitecto</div>
             <div class="contact-info-group">
-                <div class="contact-item">
+                <a href="mailto:ulises.gar132@gmail.com" class="contact-item" title="Enviar correo">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                         <polyline points="22,6 12,13 2,6"></polyline>
                     </svg>
                     ulises.gar132@gmail.com
-                </div>
-                <div class="contact-item">
+                </a>
+                <a href="tel:4423745576" class="contact-item" title="Llamar">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
                         <line x1="12" y1="18" x2="12.01" y2="18"></line>
                     </svg>
                     4423745576
-                </div>
+                </a>
+                <a href="https://www.linkedin.com/in/samuel-garcía-vega-38574041a" target="_blank" rel="noopener noreferrer" class="contact-item" title="Ver perfil de LinkedIn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                        <rect x="2" y="9" width="4" height="12"></rect>
+                        <circle cx="4" cy="4" r="2"></circle>
+                    </svg>
+                    linkedin.com/in/samuel-ulises
+                </a>
             </div>
         </div>
         
         <div class="section-title">Perfil Profesional</div>
-        <p class="profile-text">Pasante de Arquitectura con experiencia en el desarrollo de proyectos ejecutivos mediante metodología BIM, enfocado en la documentación constructiva, coordinación técnica y seguimiento de proyectos arquitectónicos. He participado en procesos de diseño, modelado 3D, cuantificación y supervisión de obra, integrando herramientas digitales para optimizar la comunicación y ejecución de proyectos.</p>
+        <p class="profile-text">Pasante de Arquitectura con experiencia en el desarrollo de proyectos ejecutivos mediante metodología BIM, así como en la gestión de proyectos inmobiliarios, coordinación de entregas y supervisión de obra. Enfocado en la documentación constructiva, el seguimiento de presupuestos, trámites y la coordinación técnica con clientes y contratistas, integrando herramientas digitales para optimizar la comunicación y ejecución de los proyectos.</p>
         
         <div class="section-title">Experiencia Laboral</div>
 
@@ -331,11 +456,11 @@
             <div class="job-date">(Mar 2025 - Jun 2026)  |  Grupo Conarq</div>
             <ul>
                 <li>Desarrollo de modelos BIM con información constructiva.</li>
-                <li>Cuantificaciones y catálogos de conceptos desde el modelo</li>
-                <li>Resoluciones constructivas y apoyo en decisiones de diseño</li>
-                <li>Producción de renders y VR para presentación</li>
-                <li>Coordinación con clientes, proveedores y equipo de trabajo</li>
-                <li>Gestión y seguimiento de actividades del proyecto</li>
+                <li>Cuantificaciones y catálogos de conceptos desde el modelo.</li>
+                <li>Resoluciones constructivas y apoyo en decisiones de diseño.</li>
+                <li>Producción de renders y VR para presentación.</li>
+                <li>Coordinación con clientes, proveedores y equipo de trabajo.</li>
+                <li>Gestión y seguimiento de actividades del proyecto.</li>
             </ul>
         </div>
 
@@ -343,11 +468,11 @@
             <div class="job-title">Dibujante Arquitectónico</div>
             <div class="job-date">(Ene 2024 - Mar 2025)</div>
             <ul>
-                <li>Elaboración de planos arquitectónicos y constructivos</li>
-                <li>Modelado 3D para visualización de proyectos</li>
-                <li>Apoyo en cuantificación de generadores</li>
-                <li>Coordinación con proveedores y seguimiento de materiales</li>
-                <li>Participación en levantamientos y visitas de obra</li>
+                <li>Elaboración de planos arquitectónicos y constructivos.</li>
+                <li>Modelado 3D para visualización de proyectos.</li>
+                <li>Apoyo en cuantificación de generadores.</li>
+                <li>Coordinación con proveedores y seguimiento de materiales.</li>
+                <li>Participación en levantamientos y visitas de obra.</li>
             </ul>
         </div>
 
@@ -355,11 +480,11 @@
             <div class="job-title">Auxiliar en Supervisión de Obra</div>
             <div class="job-date">(Jun 2022 - Oct 2022)  |  1i</div>
             <ul>
-                <li>Supervisión de procesos constructivos en obra</li>
-                <li>Control de avances y verificación de calidad</li>
-                <li>Coordinación de personal en sitio</li>
-                <li>Seguimiento a proveedores y suministros</li>
-                <li>Apoyo en cuantificación de obra</li>
+                <li>Supervisión de procesos constructivos en obra.</li>
+                <li>Control de avances y verificación de calidad.</li>
+                <li>Coordinación de personal en sitio.</li>
+                <li>Seguimiento a proveedores y suministros.</li>
+                <li>Apoyo en cuantificación de obra.</li>
             </ul>
         </div>
     </div>
@@ -383,6 +508,20 @@
             <li><strong>Premio CENEVAL a la Excelencia</strong></li>
             <li><strong>Certificación en Power BI</strong><br>Santander Open Academy</li>
         </ul>
+
+        <h3 class="right-title">Idiomas</h3>
+        <div class="skill">
+            <span class="skill-name">Español</span>
+            <span class="skill-level">NATIVO</span>
+        </div>
+        <div class="skill">
+            <span class="skill-name">Inglés</span>
+            <span class="skill-level">B2</span>
+        </div>
+        <div class="skill">
+            <span class="skill-name">Francés</span>
+            <span class="skill-level">A2</span>
+        </div>
 
         <h3 class="right-title">Software</h3>
         
@@ -427,13 +566,29 @@
         </div>
 
         <div class="portfolio-preview-container">
-            <a href="./portafolio/index.html" class="preview-box" title="Explorar Portafolio Completo">
+            <a href="./portafolio/index.html" id="portfolio-link" class="preview-box" title="Explorar Portafolio Completo">
                 <img src="./portafolio/IMG/PAN1.png" alt="Vista previa del portafolio" class="preview-img" id="preview-slideshow">
                 <div class="preview-cta-bar">
                     <span class="preview-cta-btn">Explorar Portafolio →</span>
                 </div>
             </a>
         </div>
+
+        <!-- SE MUESTRA AUTOMÁTICAMENTE SOLO AL IMPRIMIR -->
+        <div class="print-qr-container">
+            <img id="portfolio-qr" class="print-qr-img" alt="QR Portafolio">
+            <span class="print-qr-label">Explorar Portafolio</span>
+        </div>
+
+        <!-- BOTÓN SUTIL DE IMPRESIÓN (SE OCULTA AL IMPRIMIR) -->
+        <button type="button" class="print-btn" onclick="window.print()" title="Imprimir o guardar como PDF">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+            Imprimir / Guardar PDF
+        </button>
         
     </div>
 
@@ -460,7 +615,15 @@
             previewImgElement.style.opacity = '1'; 
         }, 400); 
 
-    }, 3500); 
+    }, 3500);
+
+    // Genera automáticamente el QR con la misma URL absoluta del enlace de la galería
+    const portfolioLink = document.getElementById('portfolio-link');
+    const qrImg = document.getElementById('portfolio-qr');
+    if (portfolioLink && qrImg) {
+        const absolutePortfolioUrl = portfolioLink.href;
+        qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(absolutePortfolioUrl)}`;
+    }
 </script>
 
 </body>
